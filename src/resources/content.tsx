@@ -59,7 +59,7 @@ const home: Home = {
   image: "/images/og/home.jpg",
   label: "Home",
   title: `${person.name}'s Portfolio`,
-  description: `Portfolio website showcasing my work as a ${person.role}`,
+  description: `Product management portfolio and company information for Halcyon Times Inc., a Canadian mobile app developer.`,
   headline: <>Transforming healthcare experiences through product innovation</>,
   featured: {
     display: true,
@@ -80,7 +80,7 @@ const home: Home = {
       <Text as="span" size="xl" weight="strong">
         Loblaws
       </Text>
-      , where I craft intuitive <br /> user experiences. After hours, I build my own projects.
+      , where I craft intuitive <br /> user experiences. I also develop mobile apps through my Canadian company, Halcyon Times Inc.
     </>
   ),
 };

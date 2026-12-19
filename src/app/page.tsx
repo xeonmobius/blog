@@ -100,6 +100,7 @@ export default function Home() {
           </RevealFx>
         </Column>
       </Column>
+      <Button href="/halcyon-times" variant="secondary" arrowIcon>About Halcyon Times Inc.</Button>
       <RevealFx translateY="16" delay={0.6}>
         <Projects range={[1, 1]} />
       </RevealFx>
