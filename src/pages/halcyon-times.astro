@@ -1,0 +1,39 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { email } from "../lib/site";
+---
+
+<Layout
+  title="Halcyon Times Inc. | Mobile app development in Canada"
+  description="Company information, app support and business inquiries for Halcyon Times Inc., a Canadian mobile app developer."
+  header="bg-amber"
+>
+  <section class="bg-amber">
+    <div class="wrap pt-12 pb-20 sm:pt-20 sm:pb-32">
+      <h1 class="display">Halcyon Times Inc.</h1>
+      <p class="mt-8 max-w-[38ch] text-2xl leading-snug">
+        A Canadian corporation developing mobile apps. This is our official company page on Shannon Chowdhury’s portfolio.
+      </p>
+      <a href={`mailto:${email}?subject=Halcyon%20Times%20Inc.`} class="button mt-10 bg-navy text-white hover:bg-cobalt">
+        Email Halcyon Times Inc.
+      </a>
+    </div>
+  </section>
+  <section class="wrap grid gap-16 py-20 sm:py-28 md:grid-cols-2">
+    <div>
+      <h2 class="text-4xl">Our work</h2>
+      <p class="mt-6 max-w-[55ch]">
+        Shannon Chowdhury leads product development at Halcyon Times Inc. We design how people use our apps, build and test
+        each release, and use feedback from customers to decide what to improve next.
+      </p>
+    </div>
+    <div>
+      <h2 class="text-4xl">App support and business inquiries</h2>
+      <p class="mt-6 max-w-[55ch]">
+        Contact Shannon Chowdhury at <a class="link break-all text-cobalt" href={`mailto:${email}?subject=Halcyon%20Times%20Inc.`}>{email}</a>.
+        For help with an app, include its name, your device model and what happened. Please leave out passwords, payment
+        details and other sensitive information.
+      </p>
+    </div>
+  </section>
+</Layout>

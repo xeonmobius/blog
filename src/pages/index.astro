@@ -1,0 +1,115 @@
+---
+import { Image } from "astro:assets";
+import portrait from "../assets/shannon.png";
+import FaxToRecord from "../components/FaxToRecord.astro";
+import PillCounter from "../components/PillCounter.astro";
+import PostList from "../components/PostList.astro";
+import Layout from "../layouts/Layout.astro";
+import { email, newestFirst } from "../lib/site";
+
+const posts = (await newestFirst("blog")).slice(0, 3);
+---
+
+<Layout
+  title="Shannon Chowdhury | Healthcare product manager"
+  description="Product manager with a Doctor of Pharmacy degree and an MBA. Pharmacy software at Loblaws, and mobile apps at Halcyon Times Inc."
+  header="bg-sky"
+>
+  <section id="hero" class="overflow-hidden bg-sky">
+    <div class="wrap relative pt-8 md:min-h-[44rem] md:pt-12">
+      <h1 class="display relative z-1 max-w-[12.5ch] md:max-w-none">
+        Pharmacist by training.<br class="hidden md:block" /> Product manager by trade.
+      </h1>
+      <div class="relative z-1 mt-8 max-w-[27rem] md:mt-14">
+        <p class="text-xl sm:text-2xl sm:leading-snug">
+          I lead pharmacy software used across 1,400+ stores at Loblaws, and build mobile apps through my own company.
+        </p>
+        <div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
+          <a id="email" href={`mailto:${email}`} class="button bg-cobalt text-white hover:bg-navy">Email Shannon</a>
+          <a href="#work" class="link py-2">See the work</a>
+        </div>
+      </div>
+      <Image
+        src={portrait}
+        alt="Shannon Chowdhury"
+        widths={[400, 700, 900]}
+        sizes="(min-width: 768px) 416px, 320px"
+        loading="eager"
+        fetchpriority="high"
+        class="mx-auto -mt-10 block w-80 max-w-full md:absolute md:right-[4%] md:bottom-0 md:mt-0 md:w-[min(36vw,26rem)]"
+      />
+    </div>
+  </section>
+
+  <section id="work" class="bg-navy text-white">
+    <div class="wrap py-20 sm:py-32">
+      <h2 class="title max-w-[18ch]">From faxed prescription to digital record</h2>
+      <p class="mt-6 max-w-[60ch] text-xl text-sky">
+        I led prescription data entry and fax digitization for Loblaws pharmacies. Pharmacist satisfaction rose 30%, and
+        AI document processing made prescriptions 50% faster to process.
+      </p>
+      <div class="mt-14 sm:mt-20"><FaxToRecord /></div>
+      <a href="/work/prescription-data-entry-digitization" class="link mt-10 inline-block py-2">Read the digitization case study</a>
+    </div>
+  </section>
+
+  <section class="bg-amber">
+    <div class="wrap grid items-center gap-12 py-20 sm:py-32 lg:grid-cols-[4fr_7fr] lg:gap-20">
+      <div>
+        <h2 class="title">Count the tray in one tap</h2>
+        <p class="mt-6 text-xl">
+          PillCount is a mobile prototype I designed and built. It counts pills from a photo with a YOLOv11 vision model,
+          at 99% accuracy.
+        </p>
+        <p class="mt-4 text-base">This tray is a simulation. It does not run the model.</p>
+        <a href="/work/pillcount-ai-pill-counter" class="link mt-8 inline-block py-2">Read the PillCount case study</a>
+      </div>
+      <PillCounter />
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap py-20 sm:py-32">
+      <h2 class="title">Clinical knowledge, product practice</h2>
+      <dl class="mt-12 grid gap-x-16 gap-y-10 text-xl md:grid-cols-2">
+        <div>
+          <dt class="text-2xl font-semibold">Loblaws</dt>
+          <dd class="mt-1 text-slate">Product Owner / Product Manager, Pharmacy<br />October 2021 to present</dd>
+        </div>
+        <div>
+          <dt class="text-2xl font-semibold">Roche Pharmaceutical</dt>
+          <dd class="mt-1 text-slate">Business Analyst<br />September 2019 to June 2020</dd>
+        </div>
+        <div>
+          <dt class="text-2xl font-semibold">Doctor of Pharmacy</dt>
+          <dd class="mt-1 text-slate">University of Toronto</dd>
+        </div>
+        <div>
+          <dt class="text-2xl font-semibold">Master of Business Administration</dt>
+          <dd class="mt-1 text-slate">Western Governors University</dd>
+        </div>
+      </dl>
+      <a href="/about" class="link mt-12 inline-block py-2 text-cobalt">See full experience</a>
+    </div>
+  </section>
+
+  <section class="bg-sky">
+    <div class="wrap grid gap-8 py-20 sm:py-28 md:grid-cols-2 md:items-end">
+      <h2 class="title">Halcyon Times Inc.</h2>
+      <div>
+        <p class="max-w-[50ch] text-xl">
+          My Canadian company designs, builds and supports mobile apps. Using one of our apps, or want to work with us?
+        </p>
+        <a href="/halcyon-times" class="link mt-6 inline-block py-2">Company details and app support</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap py-20 sm:py-32">
+      <h2 class="title mb-12">Writing on product work</h2>
+      <PostList posts={posts} heading="h3" />
+      <a href="/blog" class="link mt-10 inline-block py-2 text-cobalt">All writing</a>
+    </div>
+  </section>
+</Layout>

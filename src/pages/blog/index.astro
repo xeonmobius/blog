@@ -1,0 +1,14 @@
+---
+import PostList from "../../components/PostList.astro";
+import Layout from "../../layouts/Layout.astro";
+import { newestFirst } from "../../lib/site";
+
+const posts = await newestFirst("blog");
+---
+
+<Layout title="Writing | Shannon Chowdhury" description="Articles by Shannon Chowdhury on product management, agile teams and education.">
+  <section class="wrap pt-12 pb-20 sm:pt-20 sm:pb-32">
+    <h1 class="display mb-14 sm:mb-20">Writing</h1>
+    <PostList posts={posts} />
+  </section>
+</Layout>

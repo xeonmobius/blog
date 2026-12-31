@@ -1,0 +1,108 @@
+---
+import { Image } from "astro:assets";
+import portrait from "../assets/shannon.png";
+import Layout from "../layouts/Layout.astro";
+
+const jobs = [
+  {
+    company: "Loblaws",
+    role: "Product Owner / Product Manager, Pharmacy",
+    dates: "October 2021 to present",
+    points: [
+      "Executed product roadmap for prescription data entry and fax digitization across 1,400+ stores, delivering 30% improvement in user satisfaction.",
+      "Led integration of PC Optimum apps with Pharmacy Software, reducing wait times by 20% and increasing NPS score by 10%.",
+      "Maintained tactical product backlog of 80+ User Stories, improving development team velocity by 10 story points and ensuring 95% on-time delivery.",
+      "Conducted customer research with 20 pharmacy stores nationwide, uncovering critical workflow problems that increased user satisfaction by 40%.",
+      "Implemented AI-powered document processing solutions, resulting in 50% faster processing times.",
+      "Led UAT efforts on 4 cross-functional teams, achieving 95% user acceptance rate and reducing post-launch defects by 60%.",
+      "Ensured HIPAA/PHIPA compliance for patient data protection, achieving 99.9% compliance rate with zero security breaches.",
+      "Developed reports tracking Key Success Metrics for specialty prescription levels, achieving 9% increase in Rx volume and improved patient adherence.",
+    ],
+  },
+  {
+    company: "Roche Pharmaceutical",
+    role: "Business Analyst",
+    dates: "September 2019 to June 2020",
+    points: [
+      "Led business analysis to create a UIPath bot with 100% accuracy, saving 3 months of manual work annually.",
+      "Delivered first POC of the ROI of using RPA in the company.",
+      "Partnered with global stakeholders to deliver 10+ features for automated document processing, accelerating time-to-market by 6 sprints.",
+      "Enhanced data integrity for regulatory submissions by designing structured, automated workflows for health authorities.",
+    ],
+  },
+];
+const skills = [
+  ["Product management", "Jira, roadmapping, agile delivery and backlog management."],
+  ["Leadership", "Cross-functional teams, stakeholder management and change management."],
+  ["Research and analytics", "User research, NPS tracking and data analysis."],
+  ["Process improvement", "RPA, automation and continuous improvement."],
+];
+---
+
+<Layout
+  title="About Shannon Chowdhury"
+  description="Clinical product manager in Toronto with a Doctor of Pharmacy degree and an MBA. Experience at Loblaws and Roche."
+  header="bg-sky"
+>
+  <section class="overflow-hidden bg-sky">
+    <div class="wrap grid gap-x-16 pt-10 md:grid-cols-[7fr_4fr] md:pt-16">
+      <div class="pb-12 md:pb-24">
+        <h1 class="display">I know the pharmacy counter.</h1>
+        <div class="mt-8 max-w-[60ch] space-y-5 text-xl">
+          <p>
+            I’m a clinical product manager in Toronto. My pharmacy degree helps me find and fix the problems that matter
+            most to patients and clinicians.
+          </p>
+          <p>
+            I start with in-depth interviews with clinicians, then check what I hear against IT tickets, surveys and direct
+            feedback. From there I work with regulatory experts, QA and developers to ship the solution.
+          </p>
+        </div>
+      </div>
+      <Image src={portrait} alt="Shannon Chowdhury" widths={[400, 700]} sizes="360px" loading="eager" class="mx-auto w-72 self-end md:w-full" />
+    </div>
+  </section>
+
+  <section class="wrap py-20 sm:py-28">
+    <h2 class="title">Experience</h2>
+    {
+      jobs.map((job) => (
+        <article class="mt-14 grid gap-x-16 gap-y-6 border-t border-navy/20 pt-8 md:grid-cols-[4fr_7fr]">
+          <div>
+            <h3 class="text-3xl">{job.company}</h3>
+            <p class="mt-3">{job.role}</p>
+            <p class="text-slate">{job.dates}</p>
+          </div>
+          <ul class="max-w-[68ch] list-disc space-y-3 pl-5 marker:text-cobalt">
+            {job.points.map((point) => <li>{point}</li>)}
+          </ul>
+        </article>
+      ))
+    }
+  </section>
+
+  <section class="bg-amber">
+    <div class="wrap grid gap-16 py-20 sm:py-28 md:grid-cols-[4fr_7fr]">
+      <div>
+        <h2 class="text-4xl">Education</h2>
+        <p class="mt-8 text-xl font-semibold">Master of Business Administration</p>
+        <p>Western Governors University</p>
+        <p class="mt-6 text-xl font-semibold">Doctor of Pharmacy</p>
+        <p>University of Toronto</p>
+      </div>
+      <div>
+        <h2 class="text-4xl">Skills</h2>
+        <dl class="mt-8 grid gap-x-10 gap-y-6 sm:grid-cols-2">
+          {
+            skills.map(([name, detail]) => (
+              <div>
+                <dt class="text-xl font-semibold">{name}</dt>
+                <dd>{detail}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </div>
+  </section>
+</Layout>

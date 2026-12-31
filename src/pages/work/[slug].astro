@@ -1,0 +1,30 @@
+---
+import { getCollection, render } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import { formatDate } from "../../lib/site";
+
+export async function getStaticPaths() {
+  const entries = await getCollection("work");
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { title, summary, publishedAt } = entry.data;
+const { Content } = await render(entry);
+---
+
+<Layout title={`${title} | Shannon Chowdhury`} description={summary} header="bg-amber" article={publishedAt}>
+  <article>
+    <header class="bg-amber">
+      <div class="wrap pt-10 pb-14 sm:pt-16 sm:pb-20">
+        <h1 class="title max-w-[22ch]">{title}</h1>
+        <p class="mt-6 max-w-[60ch] text-xl">{summary}</p>
+        <time datetime={publishedAt.toISOString().slice(0, 10)} class="mt-6 block text-base">{formatDate(publishedAt)}</time>
+      </div>
+    </header>
+    <div class="wrap py-14 sm:py-20">
+      <div class="prose"><Content /></div>
+      <a href="/work" class="link mt-16 inline-block py-2 text-cobalt">All work</a>
+    </div>
+  </article>
+</Layout>

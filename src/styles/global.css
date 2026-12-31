@@ -1,0 +1,114 @@
+@import "tailwindcss";
+@import "@fontsource-variable/host-grotesk/wght.css";
+
+@theme {
+  --font-sans: "Host Grotesk Variable", Arial, sans-serif;
+  --color-navy: #0f1d3d;
+  --color-cobalt: #1f47c7;
+  --color-sky: #d8e4fa;
+  --color-amber: #ffc83d;
+  --color-coral: #ef5b45;
+  --color-slate: #45526f;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 2rem;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-white font-sans text-lg leading-relaxed text-navy;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-semibold text-balance;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    @apply bg-amber text-navy;
+  }
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+  button {
+    cursor: pointer;
+  }
+}
+
+@utility wrap {
+  width: min(100% - 2.5rem, 76rem);
+  margin-inline: auto;
+}
+
+@utility display {
+  font-size: clamp(2.75rem, 7.4vw, 6rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+
+@utility title {
+  font-size: clamp(2.25rem, 4.6vw, 3.75rem);
+}
+
+@utility button {
+  @apply inline-flex min-h-12 items-center rounded-full px-6 font-semibold transition-colors duration-200;
+}
+
+@utility link {
+  @apply font-semibold underline decoration-2 underline-offset-[0.3em] transition-[text-underline-offset] duration-200 hover:underline-offset-[0.45em];
+}
+
+@layer components {
+  .prose {
+    max-width: 68ch;
+
+    > * + * {
+      margin-top: 1.25rem;
+    }
+    h2 {
+      @apply mt-14 text-3xl;
+    }
+    ul,
+    ol {
+      @apply space-y-2 pl-6;
+    }
+    ul {
+      list-style: disc;
+    }
+    ol {
+      list-style: decimal;
+    }
+    li::marker {
+      @apply text-cobalt;
+    }
+    a {
+      @apply text-cobalt underline underline-offset-4;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  .mark {
+    opacity: 0;
+    scale: 0.4;
+  }
+  .counted .mark {
+    opacity: 1;
+    scale: 1;
+    transition:
+      opacity 200ms calc(var(--i) * 50ms),
+      scale 450ms calc(var(--i) * 50ms) var(--ease-out-expo);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .counted .mark {
+      transition: none;
+    }
+  }
+}

@@ -1,0 +1,30 @@
+---
+const fields = [
+  ["Patient", "Sample, Alex"],
+  ["Medication", "Amoxicillin 500 mg"],
+  ["Directions", "1 capsule, 3 times daily"],
+  ["Quantity", "21 capsules"],
+];
+---
+
+<figure>
+  <div class="grid items-center gap-6 md:grid-cols-[5fr_7fr] md:gap-0">
+    <div class="bg-[#e9ebee] p-7 text-navy sm:p-9 md:-rotate-2">
+      <p class="border-b border-navy/40 pb-3 text-base font-semibold">Fax: new prescription</p>
+      <p class="mt-5 text-xl leading-loose italic">
+        Alex Sample<br />Amoxicillin 500 mg caps<br />1 cap TID x 7 days<br />Mitte: 21
+      </p>
+    </div>
+    <dl class="relative rounded-2xl bg-white px-7 py-4 text-navy sm:px-10 md:-ml-8">
+      {
+        fields.map(([name, value]) => (
+          <div class="grid gap-x-6 border-b border-navy/15 py-4 last:border-0 sm:grid-cols-[8rem_1fr]">
+            <dt class="text-base text-slate">{name}</dt>
+            <dd class="text-xl font-semibold">{value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+  <figcaption class="mt-6 text-base text-sky">Illustration with sample data, not a product screenshot.</figcaption>
+</figure>

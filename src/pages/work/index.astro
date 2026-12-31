@@ -1,0 +1,27 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { newestFirst } from "../../lib/site";
+
+const projects = await newestFirst("work");
+const fields = ["bg-navy text-white", "bg-amber"];
+---
+
+<Layout title="Work | Shannon Chowdhury" description="Product management case studies in pharmacy software and AI.">
+  <section class="wrap pt-12 pb-16 sm:pt-20 sm:pb-24">
+    <h1 class="display">Two products for the pharmacy</h1>
+  </section>
+  {
+    projects.map(({ id, data }, i) => (
+      <section class:list={["group relative", fields[i % fields.length]]}>
+        <div class="wrap grid gap-x-16 gap-y-6 py-20 sm:py-28 md:grid-cols-2">
+          <h2 class="title">
+            <a href={`/work/${id}`} class="decoration-4 underline-offset-8 group-hover:underline after:absolute after:inset-0">
+              {data.title}
+            </a>
+          </h2>
+          <p class="max-w-[50ch] self-end text-xl">{data.summary}</p>
+        </div>
+      </section>
+    ))
+  }
+</Layout>
