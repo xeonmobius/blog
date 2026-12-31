@@ -1,6 +1,4 @@
 ---
-import { Image } from "astro:assets";
-import portrait from "../assets/shannon.png";
 import Layout from "../layouts/Layout.astro";
 
 const jobs = [
@@ -44,22 +42,19 @@ const skills = [
   description="Clinical product manager in Toronto with a Doctor of Pharmacy degree and an MBA. Experience at Loblaws and Roche."
   header="bg-sky"
 >
-  <section class="overflow-hidden bg-sky">
-    <div class="wrap grid gap-x-16 pt-10 md:grid-cols-[7fr_4fr] md:pt-16">
-      <div class="pb-12 md:pb-24">
-        <h1 class="display">I know the pharmacy counter.</h1>
-        <div class="mt-8 max-w-[60ch] space-y-5 text-xl">
-          <p>
-            I’m a clinical product manager in Toronto. My pharmacy degree helps me find and fix the problems that matter
-            most to patients and clinicians.
-          </p>
-          <p>
-            I start with in-depth interviews with clinicians, then check what I hear against IT tickets, surveys and direct
-            feedback. From there I work with regulatory experts, QA and developers to ship the solution.
-          </p>
-        </div>
+  <section class="bg-sky">
+    <div class="wrap pt-10 pb-16 md:pt-16 md:pb-28">
+      <h1 class="display">I know the pharmacy counter.</h1>
+      <div class="mt-8 max-w-[60ch] space-y-5 text-xl">
+        <p>
+          I’m a clinical product manager in Toronto. My pharmacy degree helps me find and fix the problems that matter
+          most to patients and clinicians.
+        </p>
+        <p>
+          I start with in-depth interviews with clinicians, then check what I hear against IT tickets, surveys and direct
+          feedback. From there I work with regulatory experts, QA and developers to ship the solution.
+        </p>
       </div>
-      <Image src={portrait} alt="Shannon Chowdhury" widths={[400, 700]} sizes="360px" loading="eager" class="mx-auto w-72 self-end md:w-full" />
     </div>
   </section>
 

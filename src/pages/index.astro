@@ -1,6 +1,4 @@
 ---
-import { Image } from "astro:assets";
-import portrait from "../assets/shannon.png";
 import FaxToRecord from "../components/FaxToRecord.astro";
 import PillCounter from "../components/PillCounter.astro";
 import PostList from "../components/PostList.astro";
@@ -15,12 +13,12 @@ const posts = (await newestFirst("blog")).slice(0, 3);
   description="Product manager with a Doctor of Pharmacy degree and an MBA. Pharmacy software at Loblaws, and mobile apps at Halcyon Times Inc."
   header="bg-sky"
 >
-  <section id="hero" class="overflow-hidden bg-sky">
-    <div class="wrap relative pt-8 md:min-h-[44rem] md:pt-12">
-      <h1 class="display relative z-1 max-w-[12.5ch] md:max-w-none">
+  <section id="hero" class="bg-sky">
+    <div class="wrap pt-12 pb-20 sm:pt-20 sm:pb-32">
+      <h1 class="display max-w-[12.5ch] md:max-w-none">
         Pharmacist by training.<br class="hidden md:block" /> Product manager by trade.
       </h1>
-      <div class="relative z-1 mt-8 max-w-[27rem] md:mt-14">
+      <div class="mt-8 max-w-[34rem] md:mt-14">
         <p class="text-xl sm:text-2xl sm:leading-snug">
           I lead pharmacy software used across 1,400+ stores at Loblaws, and build mobile apps through my own company.
         </p>
@@ -29,15 +27,6 @@ const posts = (await newestFirst("blog")).slice(0, 3);
           <a href="#work" class="link py-2">See the work</a>
         </div>
       </div>
-      <Image
-        src={portrait}
-        alt="Shannon Chowdhury"
-        widths={[400, 700, 900]}
-        sizes="(min-width: 768px) 416px, 320px"
-        loading="eager"
-        fetchpriority="high"
-        class="mx-auto -mt-10 block w-80 max-w-full md:absolute md:right-[4%] md:bottom-0 md:mt-0 md:w-[min(36vw,26rem)]"
-      />
     </div>
   </section>
 
